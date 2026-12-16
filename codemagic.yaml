@@ -1,0 +1,36 @@
+# Builds the iOS app on a cloud Mac (Codemagic) and uploads it to TestFlight. See docs/5_IPHONE_TESTFLIGHT.md.
+# Before the first run, in Codemagic: Team settings > Integrations > Developer Portal: add the App Store Connect
+# API key and name it exactly as below. The backend address and access code are built into the app (mobile/lib/config.dart).
+workflows:
+  ios-testflight:
+    name: iOS to TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: HesamAppKeyName   # the name you gave the API key in Codemagic
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.leprechaun.surgicalassistant
+    scripts:
+      - name: Get Flutter packages
+        script: cd mobile && flutter pub get
+      - name: Use the signing profiles
+        script: xcode-project use-profiles
+      - name: Build the iOS app
+        script: |
+          cd mobile
+          flutter build ipa --release \
+            --build-number=$BUILD_NUMBER \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - mobile/build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        # false: upload only. Internal testers (team members) get the build without Apple's beta review.
+        # true would also submit it for external testing, which needs Test Information filled in on App Store Connect.
+        submit_to_testflight: false

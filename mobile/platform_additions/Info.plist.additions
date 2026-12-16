@@ -1,0 +1,7 @@
+<!-- Add to ios/Runner/Info.plist (inside the top-level <dict>) after `flutter create .` (already applied to the
+     checked-in Info.plist). Voice messages are recorded as audio and transcribed by the backend, so no
+     NSSpeechRecognitionUsageDescription is needed. -->
+<key>NSMicrophoneUsageDescription</key>
+<string>Record voice messages for the assistant.</string>
+<key>NSAppTransportSecurity</key>
+<dict><key>NSAllowsLocalNetworking</key><true/></dict>
