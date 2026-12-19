@@ -1,0 +1,17 @@
+# Secrets: the OpenAI key and the Telegram login. Never commit these.
+.env
+backend/.env
+*.session
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Builds
+mobile/build/
+build/
+
+# Editors / OS
+.DS_Store
+.idea/

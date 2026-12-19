@@ -1,0 +1,13 @@
+# Railway: build this folder with its Dockerfile. See docs/4_CLOUD_RAILWAY.md.
+# In the Railway service settings, Root Directory must be /backend.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+# Exactly one copy: a Telegram login must not be used by two running backends at the same time.
+numReplicas = 1
